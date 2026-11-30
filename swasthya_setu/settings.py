@@ -36,7 +36,12 @@ SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-swasthya-setu-super-s
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 
-ALLOWED_HOSTS = ['*']
+# Allow all by default; in production Vercel/Railway sets ALLOWED_HOSTS env var
+_raw_hosts = os.environ.get('ALLOWED_HOSTS', '')
+if _raw_hosts:
+    ALLOWED_HOSTS = [h.strip() for h in _raw_hosts.split(',') if h.strip()]
+else:
+    ALLOWED_HOSTS = ['*']
 
 # Application definition
 INSTALLED_APPS = [
@@ -72,6 +77,14 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+# Insert WhiteNoise right after SecurityMiddleware only when the package is installed
+# (always installed on Vercel/Railway via requirements.txt; optional locally)
+try:
+    import whitenoise  # noqa: F401
+    MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')
+except ImportError:
+    pass
+
 ROOT_URLCONF = 'swasthya_setu.urls'
 
 TEMPLATES = [
@@ -94,13 +107,45 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'swasthya_setu.wsgi.application'
 
-# Database
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+# ── Database ──────────────────────────────────────────────────────────────────
+# Local development: SQLite
+# Production (Vercel / Railway): PostgreSQL via DATABASE_URL env var
+_DATABASE_URL = os.environ.get('DATABASE_URL', '')
+if _DATABASE_URL:
+    # Production: Neon / Railway / Supabase PostgreSQL
+    try:
+        import dj_database_url as _dj_db
+        DATABASES = {
+            'default': _dj_db.config(
+                default=_DATABASE_URL,
+                conn_max_age=600,
+                conn_health_checks=True,
+                ssl_require=any(x in _DATABASE_URL for x in ['neon.tech', 'railway', 'supabase']),
+            )
+        }
+    except ImportError:
+        # Fallback manual PostgreSQL config if dj-database-url not yet installed
+        import urllib.parse as _up
+        _p = _up.urlparse(_DATABASE_URL)
+        DATABASES = {
+            'default': {
+                'ENGINE': 'django.db.backends.postgresql',
+                'NAME': _p.path.lstrip('/'),
+                'USER': _p.username,
+                'PASSWORD': _p.password,
+                'HOST': _p.hostname,
+                'PORT': _p.port or 5432,
+                'OPTIONS': {'sslmode': 'require'},
+            }
+        }
+else:
+    # Development: SQLite
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
     }
-}
 
 # Password validation
 AUTH_PASSWORD_VALIDATORS = [
@@ -137,9 +182,40 @@ STATICFILES_DIRS = [
 ]
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
-# Media files (Prescriptions, Lab reports, Emergency QR codes)
-MEDIA_URL = '/media/'
-MEDIA_ROOT = BASE_DIR / 'media'
+# WhiteNoise: compressed static file serving for production
+try:
+    import whitenoise  # noqa: F401
+    STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+except ImportError:
+    pass  # Falls back to default; whitenoise installed on Vercel via requirements.txt
+
+# ── Media files ───────────────────────────────────────────────────────────────
+# Local development: files stored in /media/
+# Production (Vercel/Railway): files stored in Cloudflare R2 / AWS S3
+# To enable cloud storage, set USE_S3=True and add R2/S3 credentials in env vars.
+
+_USE_S3 = os.environ.get('USE_S3', 'False') == 'True'
+
+if _USE_S3:
+    # ── Cloudflare R2 / AWS S3 media storage ─────────────────────────────────
+    DEFAULT_FILE_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
+    AWS_ACCESS_KEY_ID     = os.environ.get('R2_ACCESS_KEY_ID', '')
+    AWS_SECRET_ACCESS_KEY = os.environ.get('R2_SECRET_ACCESS_KEY', '')
+    AWS_STORAGE_BUCKET_NAME = os.environ.get('R2_BUCKET_NAME', 'swasthya-setu-media')
+    AWS_S3_ENDPOINT_URL   = os.environ.get('R2_ENDPOINT_URL', '')   # e.g. https://xxxx.r2.cloudflarestorage.com
+    AWS_S3_CUSTOM_DOMAIN  = os.environ.get('R2_PUBLIC_DOMAIN', '')   # e.g. media.swasthyasetu.in
+    AWS_DEFAULT_ACL       = 'public-read'
+    AWS_S3_FILE_OVERWRITE = False
+    AWS_QUERYSTRING_AUTH  = False
+    if AWS_S3_CUSTOM_DOMAIN:
+        MEDIA_URL = f'https://{AWS_S3_CUSTOM_DOMAIN}/'
+    else:
+        MEDIA_URL = f'{AWS_S3_ENDPOINT_URL}/{AWS_STORAGE_BUCKET_NAME}/'
+    MEDIA_ROOT = ''
+else:
+    # Local development
+    MEDIA_URL  = '/media/'
+    MEDIA_ROOT = BASE_DIR / 'media'
 
 LOGIN_URL = 'accounts:login'
 LOGIN_REDIRECT_URL = 'core:dashboard'
@@ -153,4 +229,23 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Google Maps API Configuration
 GOOGLE_MAPS_API_KEY = os.environ.get('GOOGLE_MAPS_API_KEY', '')
+
+# ── Production Security (auto-enabled when DEBUG=False) ───────────────────────
+if not DEBUG:
+    # CSRF: allow Vercel preview URLs and your custom domain
+    CSRF_TRUSTED_ORIGINS = [
+        origin.strip()
+        for origin in os.environ.get(
+            'CSRF_TRUSTED_ORIGINS',
+            'https://*.vercel.app,https://*.railway.app'
+        ).split(',')
+        if origin.strip()
+    ]
+    # Secure cookies over HTTPS
+    SESSION_COOKIE_SECURE   = True
+    CSRF_COOKIE_SECURE      = True
+    SECURE_SSL_REDIRECT     = False   # Vercel/Railway handle HTTPS redirect at proxy level
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    SECURE_HSTS_SECONDS     = 31536000
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 

@@ -14,7 +14,7 @@ In India—particularly across rural villages and low-income urban communities�
 4. **Catastrophic Out-of-Pocket Medicine Costs**: Patients remain unaware of the Pradhan Mantri Bhartiya Janaushadhi Pariyojana (PMBJP), spending up to 80–90% more on branded drugs.
 5. **Delayed Detection of Non-Communicable Diseases (NCDs)**: Type-2 diabetes, hypertension, and nutritional anemia remain undiagnosed until irreversible damage occurs.
 6. **Critical Golden-Hour Emergencies**: When an unconscious patient arrives at trauma care, doctors have no access to blood group, severe drug allergies (e.g., Penicillin), or family contact numbers.
-7. **Linguistic Barriers**: Most health apps cater exclusively to English speakers
+7. **Linguistic Barriers**: Most health apps cater exclusively to English speakers.
 
 ---
 

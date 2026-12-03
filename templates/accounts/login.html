@@ -54,8 +54,22 @@
             </span>
         </div>
 
-        <!-- Genuine Login Form -->
-        <form method="post" action="{% url 'accounts:login' %}" class="space-y-5">
+        <!-- Auth Mode Switcher (Password vs OTP) -->
+        <div class="mb-6 grid grid-cols-2 gap-2 p-1 bg-teal-50/70 rounded-xl border border-teal-200/70 text-xs font-bold">
+            <button type="button" onclick="switchAuthMode('password')" id="auth-mode-password"
+                    class="py-2 px-3 rounded-lg bg-white text-teal-900 shadow-sm border border-teal-200 transition flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-lock text-teal-600"></i>
+                <span>Password Sign In</span>
+            </button>
+            <button type="button" onclick="switchAuthMode('otp')" id="auth-mode-otp"
+                    class="py-2 px-3 rounded-lg text-slate-600 hover:text-teal-900 transition flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-comment-sms text-emerald-600"></i>
+                <span>OTP Login (SMS/Email)</span>
+            </button>
+        </div>
+
+        <!-- Genuine Password Login Form -->
+        <form id="password-login-form" method="post" action="{% url 'accounts:login' %}" class="space-y-5">
             {% csrf_token %}
             <input type="hidden" name="portal" id="input-portal" value="{{ portal|default:'patient' }}">
 
@@ -71,7 +85,7 @@
                         <i class="fa-regular fa-user"></i>
                     </div>
                     <input type="text" name="username" id="id_username" required autofocus 
-                           placeholder="Enter your username or phone..."
+                           placeholder="Enter your username, phone, or email..."
                            class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-transparent transition">
                 </div>
             </div>
@@ -79,7 +93,9 @@
             <div>
                 <label for="id_password" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center justify-between">
                     <span>Password</span>
-                    <span class="text-[10px] text-slate-400 font-normal">Required</span>
+                    <a href="{% url 'accounts:forgot_password' %}" class="text-[11px] text-teal-700 hover:text-teal-900 font-bold normal-case hover:underline">
+                        Forgot Password?
+                    </a>
                 </label>
                 <div class="relative">
                     <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 text-sm">
@@ -111,8 +127,63 @@
             </button>
         </form>
 
-        <!-- New User Registration Links -->
+        <!-- OTP Authentication Form (Hidden until OTP Login tab is clicked) -->
+        <form id="otp-login-form" method="post" action="{% url 'accounts:otp_login' %}" class="hidden space-y-5">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="verify">
+            <input type="hidden" name="portal" id="otp-input-portal" value="{{ portal|default:'patient' }}">
+
+            <div>
+                <label for="id_login_otp_identifier" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center justify-between">
+                    <span>Registered Mobile, Email, or Username</span>
+                    <span class="text-[10px] text-slate-400 font-normal">OTP Auth</span>
+                </label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="text" name="identifier" id="id_login_otp_identifier" required
+                           placeholder="Phone, email, or username..."
+                           class="flex-1 px-4 py-3 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-teal-600">
+                    <button type="button" onclick="requestLoginOtp()" id="btn-send-login-otp"
+                            class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-3 rounded-xl shadow transition whitespace-nowrap">
+                        <i class="fa-solid fa-paper-plane mr-1.5"></i> Send OTP
+                    </button>
+                </div>
+            </div>
+
+            <!-- Live OTP Status / Simulation Box -->
+            <div id="login-otp-status" class="hidden p-3.5 rounded-xl text-xs border"></div>
+
+            <div>
+                <label for="id_login_otp_code" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                    6-Digit OTP Code
+                </label>
+                <input type="text" name="otp_code" id="id_login_otp_code" maxlength="6" pattern="\d{6}" required
+                       placeholder="Enter 6-digit OTP..."
+                       class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-mono tracking-[0.35em] text-center font-bold focus:outline-none focus:ring-2 focus:ring-teal-600">
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <label class="flex items-center space-x-2 text-slate-600 cursor-pointer select-none">
+                    <input type="checkbox" name="remember_me" value="1" class="w-4 h-4 text-teal-600 rounded border-slate-300 focus:ring-teal-500">
+                    <span>Keep me signed in</span>
+                </label>
+                <a href="{% url 'accounts:forgot_password' %}" class="text-teal-700 font-bold hover:underline">
+                    Forgot Password?
+                </a>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white font-black rounded-xl shadow-lg transition text-sm uppercase tracking-wider">
+                Verify OTP & Sign In
+            </button>
+        </form>
+
+        <!-- New User Registration & Recovery Links -->
         <div class="mt-8 pt-6 border-t border-slate-100 text-center space-y-3 text-xs">
+            <p class="text-slate-500">
+                Forgot your password? 
+                <a href="{% url 'accounts:forgot_password' %}" class="text-amber-700 font-extrabold hover:underline">
+                    Reset Password via OTP →
+                </a>
+            </p>
             <p class="text-slate-500">
                 New Citizen or Patient? 
                 <a href="{% url 'accounts:register_patient' %}" class="text-teal-700 font-extrabold hover:underline">
@@ -140,6 +211,8 @@
 <script>
     function switchPortal(role) {
         document.getElementById('input-portal').value = role;
+        const otpPortal = document.getElementById('otp-input-portal');
+        if (otpPortal) otpPortal.value = role;
 
         const tabs = document.querySelectorAll('.portal-tab');
         tabs.forEach(t => {
@@ -183,6 +256,71 @@
         } else {
             passwordInput.type = 'password';
             icon.className = 'fa-regular fa-eye';
+        }
+    }
+
+    function switchAuthMode(mode) {
+        const pwForm = document.getElementById('password-login-form');
+        const otpForm = document.getElementById('otp-login-form');
+        const btnPw = document.getElementById('auth-mode-password');
+        const btnOtp = document.getElementById('auth-mode-otp');
+
+        if (mode === 'otp') {
+            pwForm.classList.add('hidden');
+            otpForm.classList.remove('hidden');
+            btnOtp.className = 'py-2 px-3 rounded-lg bg-white text-teal-900 shadow-sm border border-teal-200 transition flex items-center justify-center gap-1.5 font-black';
+            btnPw.className = 'py-2 px-3 rounded-lg text-slate-600 hover:text-teal-900 transition flex items-center justify-center gap-1.5';
+        } else {
+            otpForm.classList.add('hidden');
+            pwForm.classList.remove('hidden');
+            btnPw.className = 'py-2 px-3 rounded-lg bg-white text-teal-900 shadow-sm border border-teal-200 transition flex items-center justify-center gap-1.5 font-black';
+            btnOtp.className = 'py-2 px-3 rounded-lg text-slate-600 hover:text-teal-900 transition flex items-center justify-center gap-1.5';
+        }
+    }
+
+    async function requestLoginOtp() {
+        const identifierInput = document.getElementById('id_login_otp_identifier');
+        const statusBox = document.getElementById('login-otp-status');
+        const btn = document.getElementById('btn-send-login-otp');
+        const csrfToken = document.querySelector('#otp-login-form [name=csrfmiddlewaretoken]').value;
+        const identifier = (identifierInput.value || '').trim();
+
+        if (!identifier) {
+            statusBox.className = 'p-3.5 rounded-xl text-xs border bg-red-50 border-red-200 text-red-800';
+            statusBox.textContent = 'Please enter your registered mobile number, email, or username first.';
+            statusBox.classList.remove('hidden');
+            return;
+        }
+
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Sending...';
+
+        try {
+            const resp = await fetch("{% url 'accounts:send_otp_api' %}", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': csrfToken,
+                },
+                body: JSON.stringify({ identifier: identifier, purpose: 'LOGIN' }),
+            });
+            const data = await resp.json();
+            if (resp.ok && data.ok) {
+                statusBox.className = 'p-3.5 rounded-xl text-xs border bg-emerald-50 border-emerald-200 text-emerald-900';
+                statusBox.innerHTML = `<p class="font-bold"><i class="fa-solid fa-circle-check mr-1"></i> ${data.message}</p>` +
+                    (data.demo_otp ? `<p class="mt-1.5">Demo OTP (Simulation): <strong class="font-mono text-sm bg-white px-2 py-0.5 rounded border border-emerald-300 tracking-widest">${data.demo_otp}</strong></p>` : '');
+            } else {
+                statusBox.className = 'p-3.5 rounded-xl text-xs border bg-red-50 border-red-200 text-red-800';
+                statusBox.textContent = data.error || 'Could not send OTP.';
+            }
+            statusBox.classList.remove('hidden');
+        } catch (err) {
+            statusBox.className = 'p-3.5 rounded-xl text-xs border bg-red-50 border-red-200 text-red-800';
+            statusBox.textContent = 'Network error while sending OTP. Please try again.';
+            statusBox.classList.remove('hidden');
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-paper-plane mr-1.5"></i> Resend OTP';
         }
     }
 </script>

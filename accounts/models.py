@@ -1,11 +1,15 @@
 import os
+import secrets
 import uuid
+from datetime import timedelta
 from io import BytesIO
 import qrcode
 from django.db import models
+from django.contrib.auth.hashers import check_password, make_password
 from django.contrib.auth.models import AbstractUser
 from django.core.files.base import ContentFile
 from django.urls import reverse
+from django.utils import timezone
 
 class User(AbstractUser):
     ROLE_CHOICES = [
@@ -161,3 +165,64 @@ class PharmacistProfile(models.Model):
 
     def __str__(self):
         return f"{self.pharmacy_name} ({'Jan Aushadhi' if self.is_jan_aushadhi_kendra else 'Retail Pharmacy'})"
+
+
+class OTPVerification(models.Model):
+    PURPOSE_CHOICES = [
+        ('LOGIN', 'OTP Login'),
+        ('RESET_PASSWORD', 'Forgot Password'),
+        ('REGISTER', 'Registration Verification'),
+    ]
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, null=True, blank=True, related_name='otp_codes')
+    identifier = models.CharField(max_length=150, db_index=True)
+    purpose = models.CharField(max_length=20, choices=PURPOSE_CHOICES, default='LOGIN')
+    otp_hash = models.CharField(max_length=128)
+    attempts = models.PositiveIntegerField(default=0)
+    is_used = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField()
+
+    class Meta:
+        ordering = ['-created_at']
+
+    @classmethod
+    def create_otp(cls, identifier, purpose='LOGIN', user=None, ttl_minutes=10):
+        """Invalidates prior active OTPs for the same identifier+purpose and creates a hashed 6-digit OTP."""
+        normalized = (identifier or '').strip()
+        cls.objects.filter(identifier__iexact=normalized, purpose=purpose, is_used=False).update(is_used=True)
+
+        raw_code = f"{secrets.randbelow(900000) + 100000}"
+        otp_obj = cls.objects.create(
+            user=user,
+            identifier=normalized,
+            purpose=purpose,
+            otp_hash=make_password(raw_code),
+            expires_at=timezone.now() + timedelta(minutes=ttl_minutes),
+        )
+        return otp_obj, raw_code
+
+    def is_expired(self):
+        return timezone.now() > self.expires_at
+
+    def verify_code(self, raw_code):
+        """Verifies OTP code with expiry and max-attempt protection."""
+        if self.is_used:
+            return False, "This OTP has already been used. Please request a new OTP."
+        if self.is_expired():
+            return False, "This OTP has expired. Please request a new OTP."
+        if self.attempts >= 5:
+            return False, "Too many failed attempts. Please request a new OTP."
+
+        if check_password((raw_code or '').strip(), self.otp_hash):
+            self.is_used = True
+            self.save(update_fields=['is_used'])
+            return True, "OTP verified successfully."
+
+        self.attempts += 1
+        self.save(update_fields=['attempts'])
+        remaining = max(0, 5 - self.attempts)
+        return False, f"Invalid OTP code. {remaining} attempt(s) remaining."
+
+    def __str__(self):
+        return f"OTP ({self.purpose}) for {self.identifier} [{'USED' if self.is_used else 'ACTIVE'}]"

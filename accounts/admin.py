@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
-from .models import User, PatientProfile, DoctorProfile, PharmacistProfile
+from .models import User, PatientProfile, DoctorProfile, PharmacistProfile, OTPVerification
 
 @admin.register(User)
 class CustomUserAdmin(UserAdmin):
@@ -26,3 +26,10 @@ class DoctorProfileAdmin(admin.ModelAdmin):
 class PharmacistProfileAdmin(admin.ModelAdmin):
     list_display = ('pharmacy_name', 'user', 'is_jan_aushadhi_kendra', 'district', 'phone')
     list_filter = ('is_jan_aushadhi_kendra', 'district')
+
+
+@admin.register(OTPVerification)
+class OTPVerificationAdmin(admin.ModelAdmin):
+    list_display = ('identifier', 'purpose', 'user', 'attempts', 'is_used', 'expires_at', 'created_at')
+    list_filter = ('purpose', 'is_used')
+    search_fields = ('identifier', 'user__username', 'user__email', 'user__phone_number')

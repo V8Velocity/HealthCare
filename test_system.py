@@ -188,19 +188,21 @@ def run_tests():
         assert d.user.role == 'DOCTOR'
     print(f"[OK] Test 13 Passed: Strictly {reg_docs.count()} registered active doctors filtered across OPD booking, queue & lobby")
 
-    # Test 14: Google Maps & Real-Life Nearby Medicine Integration (.env loaded, clean UI)
+    # Test 14: Leaflet & OpenStreetMap Real-Life Nearby Medicine Integration (Zero API Key)
     res_loc = client.get('/locator/')
     assert res_loc.status_code == 200
-    assert "detectLiveGPSLocation" in str(res_loc.content)
-    assert "btnGmapsJanAushadhi" in str(res_loc.content)
-    # Ensure no technical key input fields in the user-facing UI
-    assert 'id="gmapsApiKeyInput"' not in str(res_loc.content)
-    assert 'keyConfigBox' not in str(res_loc.content)
+    loc_html = str(res_loc.content)
+    assert "detectLiveGPSLocation" in loc_html
+    assert "L.map" in loc_html
+    assert "tile.openstreetmap.org" in loc_html
+    assert "overpass-api.de" in loc_html
+    assert "maps.googleapis.com" not in loc_html
+    assert 'id="gmapsApiKeyInput"' not in loc_html
 
     res_med_catalog = client.get('/medicines/')
     assert res_med_catalog.status_code == 200
-    assert "Google Maps Store" in str(res_med_catalog.content)
-    print("[OK] Test 14 Passed: Clean Google Maps UI (no developer key input box) loaded directly from .env")
+    assert "Open Leaflet Map Locator" in str(res_med_catalog.content)
+    print("[OK] Test 14 Passed: Leaflet.js + OpenStreetMap + Overpass live search active with zero API key dependency")
 
     # Test 15: Voice Note Audio Recording & Voice Command Chat System
     from django.core.files.uploadedfile import SimpleUploadedFile

@@ -86,6 +86,5 @@ def language_context(request):
             {'code': 'hi', 'name': 'हिंदी (Hindi)'},
             {'code': 'pa', 'name': 'ਪੰਜਾਬੀ (Punjabi)'},
         ],
-        'GOOGLE_MAPS_API_KEY': getattr(settings, 'GOOGLE_MAPS_API_KEY', ''),
     }
 

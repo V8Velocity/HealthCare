@@ -71,13 +71,27 @@ class Appointment(models.Model):
 
     def save(self, *args, **kwargs):
         if not self.token_number:
-            date_prefix = (self.appointment_date or timezone.now().date()).strftime('%Y%m%d')
+            appt_date = self.appointment_date or timezone.now().date()
+            date_prefix = appt_date.strftime('%Y%m%d')
             type_code = 'OPD' if self.consultation_type == 'IN_PERSON' else 'TEL'
-            # Count appointments on that day for doctor to assign sequential token
-            today_count = Appointment.objects.filter(doctor=self.doctor, appointment_date=self.appointment_date).count() + 1
-            self.token_number = f"{type_code}-{date_prefix}-{today_count:03d}"
-            self.queue_position = today_count
-            self.estimated_wait_time_minutes = max(5, (today_count - 1) * 12)
+            token_prefix = f"{type_code}-{date_prefix}-"
+
+            # Per-doctor queue position for the selected date
+            doctor_today_count = Appointment.objects.filter(
+                doctor=self.doctor,
+                appointment_date=appt_date,
+            ).count() + 1
+
+            # Globally unique sequential token across all doctors for that date & type
+            seq = Appointment.objects.filter(token_number__startswith=token_prefix).count() + 1
+            candidate_token = f"{token_prefix}{seq:03d}"
+            while Appointment.objects.filter(token_number=candidate_token).exists():
+                seq += 1
+                candidate_token = f"{token_prefix}{seq:03d}"
+
+            self.token_number = candidate_token
+            self.queue_position = doctor_today_count
+            self.estimated_wait_time_minutes = max(5, (doctor_today_count - 1) * 12)
             
             # Check free care criteria
             if self.patient.has_ayushman_bharat_card or self.patient.is_bpl_card_holder or self.doctor.is_govt_doctor or self.doctor.consultation_fee == 0:

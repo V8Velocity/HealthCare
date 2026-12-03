@@ -38,9 +38,16 @@
     <!-- Custom Healthcare Styles -->
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Mukta:wght@400;600;700&display=swap');
+        html, body {
+            overflow-x: hidden;
+            max-width: 100%;
+        }
         body {
             font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Mukta', sans-serif;
             background-color: #f8fafc;
+        }
+        img, video, canvas, svg {
+            max-width: 100%;
         }
         .hero-pattern {
             background-color: #0f766e;
@@ -50,31 +57,31 @@
     </style>
     {% block extra_head %}{% endblock %}
 </head>
-<body class="min-h-screen flex flex-col text-slate-800 antialiased">
+<body class="min-h-screen flex flex-col text-slate-800 antialiased overflow-x-hidden">
 
     <!-- Top Emergency & Government Ribbon -->
-    <div class="bg-slate-900 text-slate-300 text-xs py-2 px-4 border-b border-slate-800">
-        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
-            <div class="flex items-center space-x-3">
-                <span class="inline-flex items-center text-emerald-400 font-semibold">
-                    <i class="fa-solid fa-shield-heart mr-1.5"></i> Ayushman Bharat Digital Mission (ABDM) Compatible
+    <div class="bg-slate-900 text-slate-300 text-xs py-2 px-3 sm:px-4 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row flex-wrap justify-between items-start sm:items-center gap-2">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span class="inline-flex items-center text-emerald-400 font-semibold text-[11px] sm:text-xs">
+                    <i class="fa-solid fa-shield-heart mr-1.5 shrink-0"></i> Ayushman Bharat Digital Mission (ABDM) Compatible
                 </span>
                 <span class="hidden md:inline text-slate-500">|</span>
                 <span class="hidden md:inline">Universal Free & Affordable Healthcare Initiative</span>
             </div>
             
-            <div class="flex items-center space-x-4">
+            <div class="flex flex-wrap items-center gap-2 sm:gap-4 w-full sm:w-auto justify-between sm:justify-end">
                 <!-- Emergency Hotline -->
-                <a href="tel:108" class="inline-flex items-center bg-red-600 hover:bg-red-700 text-white px-2.5 py-0.5 rounded font-bold animate-pulse text-xs transition">
+                <a href="tel:108" class="inline-flex items-center bg-red-600 hover:bg-red-700 text-white px-2.5 py-1 rounded font-bold animate-pulse text-[11px] sm:text-xs transition whitespace-nowrap">
                     <i class="fa-solid fa-phone-volume mr-1.5"></i> {{ t.emergency_call }} (Free Ambulance)
                 </a>
                 
                 <!-- Multilingual Switcher -->
-                <div class="flex items-center space-x-1 bg-slate-800 px-2 py-0.5 rounded border border-slate-700">
+                <div class="flex flex-wrap items-center gap-1 bg-slate-800 px-2 py-0.5 rounded border border-slate-700">
                     <i class="fa-solid fa-language text-slate-400 mr-1"></i>
                     {% for lang in available_languages %}
                         <a href="{% url 'core:set_language' lang.code %}" 
-                           class="px-1.5 py-0.5 rounded text-xs transition {% if current_language == lang.code %}bg-teal-600 text-white font-bold{% else %}text-slate-300 hover:text-white{% endif %}">
+                           class="px-1.5 py-0.5 rounded text-[11px] sm:text-xs transition whitespace-nowrap {% if current_language == lang.code %}bg-teal-600 text-white font-bold{% else %}text-slate-300 hover:text-white{% endif %}">
                             {{ lang.name }}
                         </a>
                     {% endfor %}
@@ -85,88 +92,139 @@
 
     <!-- Main Navigation Bar -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center min-h-[4.5rem] sm:h-20 gap-2">
                 <!-- Logo & Brand -->
-                <div class="flex items-center space-x-3">
-                    <a href="{% url 'core:home' %}" class="flex items-center space-x-3">
-                        <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-teal-700 to-emerald-500 flex items-center justify-center text-white shadow-md shadow-teal-500/20">
-                            <i class="fa-solid fa-hand-holding-medical text-2xl"></i>
+                <div class="flex items-center min-w-0">
+                    <a href="{% url 'core:home' %}" class="flex items-center space-x-2.5 sm:space-x-3 min-w-0">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-tr from-teal-700 to-emerald-500 flex items-center justify-center text-white shadow-md shadow-teal-500/20 shrink-0">
+                            <i class="fa-solid fa-hand-holding-medical text-lg sm:text-2xl"></i>
                         </div>
-                        <div>
-                            <span class="text-2xl font-extrabold tracking-tight text-teal-800 flex items-center">
-                                Swasthya<span class="text-emerald-600">Setu</span>
-                                <span class="ml-2 text-xs font-semibold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800">स्वास्थ्य सेतु</span>
+                        <div class="min-w-0">
+                            <span class="text-lg sm:text-2xl font-extrabold tracking-tight text-teal-800 flex flex-wrap items-center gap-x-2">
+                                <span>Swasthya<span class="text-emerald-600">Setu</span></span>
+                                <span class="hidden sm:inline-block text-xs font-semibold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 whitespace-nowrap">स्वास्थ्य सेतु</span>
                             </span>
-                            <p class="text-xs text-slate-500 hidden sm:block font-medium">{{ t.tagline }}</p>
+                            <p class="text-xs text-slate-500 hidden sm:block font-medium truncate max-w-xs">{{ t.tagline }}</p>
                         </div>
                     </a>
                 </div>
 
                 <!-- Desktop Menu -->
-                <nav class="hidden lg:flex items-center space-x-6 text-sm font-semibold text-slate-600">
-                    <a href="{% url 'core:home' %}" class="hover:text-teal-700 transition flex items-center">
+                <nav class="hidden xl:flex items-center space-x-4 2xl:space-x-5 text-[13px] font-semibold text-slate-600">
+                    <a href="{% url 'core:home' %}" class="hover:text-teal-700 transition flex items-center whitespace-nowrap">
                         <i class="fa-solid fa-house mr-1.5 text-slate-400"></i> {{ t.home }}
                     </a>
                     
                     {% if user.is_authenticated and user.is_doctor %}
-                        <a href="{% url 'appointments:doctor_queue' %}" class="hover:text-teal-700 transition flex items-center text-teal-700 font-bold">
+                        <a href="{% url 'appointments:doctor_queue' %}" class="hover:text-teal-700 transition flex items-center text-teal-700 font-bold whitespace-nowrap">
                             <i class="fa-solid fa-user-doctor mr-1.5 text-teal-600"></i> Doctor OPD Queue
                         </a>
                     {% else %}
-                        <a href="{% url 'appointments:book_appointment' %}" class="hover:text-teal-700 transition flex items-center">
+                        <a href="{% url 'appointments:book_appointment' %}" class="hover:text-teal-700 transition flex items-center whitespace-nowrap">
                             <i class="fa-solid fa-calendar-check mr-1.5 text-slate-400"></i> {{ t.appointments }}
                         </a>
                     {% endif %}
 
-                    <a href="{% url 'telemedicine:lobby' %}" class="hover:text-teal-700 transition flex items-center font-bold text-teal-800">
+                    <a href="{% url 'telemedicine:lobby' %}" class="hover:text-teal-700 transition flex items-center font-bold text-teal-800 whitespace-nowrap">
                         <i class="fa-solid fa-video mr-1.5 text-teal-600"></i> {{ t.telemedicine }}
                         <span class="ml-1.5 px-1.5 py-0.5 text-[9px] bg-red-600 text-white font-black rounded-full uppercase tracking-wider animate-pulse">WebRTC</span>
                     </a>
 
-                    <a href="{% url 'records:records_index' %}" class="hover:text-teal-700 transition flex items-center">
+                    <a href="{% url 'records:records_index' %}" class="hover:text-teal-700 transition flex items-center whitespace-nowrap">
                         <i class="fa-solid fa-file-waveform mr-1.5 text-slate-400"></i> {{ t.records }}
                     </a>
 
-                    <a href="{% url 'ai_engine:portal' %}" class="hover:text-teal-700 transition flex items-center text-amber-600 font-bold">
+                    <a href="{% url 'ai_engine:portal' %}" class="hover:text-teal-700 transition flex items-center text-amber-600 font-bold whitespace-nowrap">
                         <i class="fa-solid fa-wand-magic-sparkles mr-1.5 text-amber-500"></i> {{ t.ai_checker }}
                     </a>
 
-                    <a href="{% url 'medicines:catalog' %}" class="hover:text-teal-700 transition flex items-center">
+                    <a href="{% url 'medicines:catalog' %}" class="hover:text-teal-700 transition flex items-center whitespace-nowrap">
                         <i class="fa-solid fa-pills mr-1.5 text-slate-400"></i> {{ t.generic_medicines }}
                     </a>
 
-                    <a href="{% url 'locator:index' %}" class="hover:text-teal-700 transition flex items-center">
+                    <a href="{% url 'locator:index' %}" class="hover:text-teal-700 transition flex items-center whitespace-nowrap">
                         <i class="fa-solid fa-hospital mr-1.5 text-slate-400"></i> {{ t.locator }}
                     </a>
 
-                    <a href="{% url 'analytics:dashboard' %}" class="hover:text-teal-700 transition flex items-center">
+                    <a href="{% url 'analytics:dashboard' %}" class="hover:text-teal-700 transition flex items-center whitespace-nowrap">
                         <i class="fa-solid fa-chart-line mr-1.5 text-slate-400"></i> {{ t.analytics }}
                     </a>
                 </nav>
 
-                <!-- Auth Buttons / User Profile -->
-                <div class="flex items-center space-x-3">
+                <!-- Auth Buttons / User Profile + Mobile Menu Toggle -->
+                <div class="flex items-center space-x-2 sm:space-x-3 shrink-0">
                     {% if user.is_authenticated %}
-                        <div class="flex items-center space-x-2">
-                            <a href="{% url 'core:dashboard' %}" class="inline-flex items-center px-3.5 py-2 rounded-lg bg-teal-50 border border-teal-200 text-teal-800 text-sm font-bold hover:bg-teal-100 transition shadow-sm">
-                                <i class="fa-solid fa-circle-user mr-2 text-teal-600 text-base"></i>
-                                <span>{{ user.first_name|default:user.username }}</span>
-                                <span class="ml-2 text-xs bg-teal-200 text-teal-900 px-1.5 py-0.5 rounded font-medium">{{ user.get_role_display|slice:":12" }}</span>
+                        <div class="flex items-center space-x-1.5 sm:space-x-2">
+                            <a href="{% url 'core:dashboard' %}" class="inline-flex items-center px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg bg-teal-50 border border-teal-200 text-teal-800 text-xs sm:text-sm font-bold hover:bg-teal-100 transition shadow-sm">
+                                <i class="fa-solid fa-circle-user mr-1.5 sm:mr-2 text-teal-600 text-sm sm:text-base"></i>
+                                <span class="max-w-[90px] sm:max-w-none truncate">{{ user.first_name|default:user.username }}</span>
+                                <span class="hidden sm:inline-block ml-2 text-xs bg-teal-200 text-teal-900 px-1.5 py-0.5 rounded font-medium">{{ user.get_role_display|slice:":12" }}</span>
                             </a>
                             <a href="{% url 'accounts:logout' %}" class="p-2 text-slate-500 hover:text-red-600 rounded-lg hover:bg-slate-100 transition" title="{{ t.logout }}">
                                 <i class="fa-solid fa-arrow-right-from-bracket"></i>
                             </a>
                         </div>
                     {% else %}
-                        <a href="{% url 'accounts:login' %}" class="text-sm font-semibold text-slate-700 hover:text-teal-700 px-3 py-2 transition">
+                        <a href="{% url 'accounts:login' %}" class="hidden sm:inline-block text-sm font-semibold text-slate-700 hover:text-teal-700 px-3 py-2 transition whitespace-nowrap">
                             {{ t.login }}
                         </a>
-                        <a href="{% url 'accounts:register_patient' %}" class="inline-flex items-center bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold px-4 py-2.5 rounded-lg shadow-sm hover:shadow transition">
+                        <a href="{% url 'accounts:register_patient' %}" class="inline-flex items-center bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg shadow-sm hover:shadow transition whitespace-nowrap">
                             <i class="fa-solid fa-user-plus mr-1.5"></i> {{ t.register }}
                         </a>
                     {% endif %}
+
+                    <!-- Mobile & Tablet Menu Button -->
+                    <button type="button" onclick="toggleMobileNav()" aria-label="Toggle Navigation Menu" aria-expanded="false" id="mobileNavBtn"
+                            class="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition">
+                        <i id="mobileNavIcon" class="fa-solid fa-bars text-lg"></i>
+                    </button>
                 </div>
+            </div>
+
+            <!-- Mobile & Tablet Responsive Drawer -->
+            <div id="mobileNavMenu" class="hidden xl:hidden border-t border-slate-200 py-4 space-y-1.5 text-sm font-semibold text-slate-700">
+                <a href="{% url 'core:home' %}" class="flex items-center px-3 py-2.5 rounded-xl hover:bg-teal-50 hover:text-teal-800 transition">
+                    <i class="fa-solid fa-house mr-3 text-slate-400 w-5 text-center"></i> {{ t.home }}
+                </a>
+                {% if user.is_authenticated and user.is_doctor %}
+                    <a href="{% url 'appointments:doctor_queue' %}" class="flex items-center px-3 py-2.5 rounded-xl hover:bg-teal-50 text-teal-700 font-bold transition">
+                        <i class="fa-solid fa-user-doctor mr-3 text-teal-600 w-5 text-center"></i> Doctor OPD Queue
+                    </a>
+                {% else %}
+                    <a href="{% url 'appointments:book_appointment' %}" class="flex items-center px-3 py-2.5 rounded-xl hover:bg-teal-50 hover:text-teal-800 transition">
+                        <i class="fa-solid fa-calendar-check mr-3 text-slate-400 w-5 text-center"></i> {{ t.appointments }}
+                    </a>
+                {% endif %}
+                <a href="{% url 'telemedicine:lobby' %}" class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-teal-50 font-bold text-teal-800 transition">
+                    <span class="flex items-center"><i class="fa-solid fa-video mr-3 text-teal-600 w-5 text-center"></i> {{ t.telemedicine }}</span>
+                    <span class="px-2 py-0.5 text-[9px] bg-red-600 text-white font-black rounded-full uppercase">WebRTC</span>
+                </a>
+                <a href="{% url 'records:records_index' %}" class="flex items-center px-3 py-2.5 rounded-xl hover:bg-teal-50 hover:text-teal-800 transition">
+                    <i class="fa-solid fa-file-waveform mr-3 text-slate-400 w-5 text-center"></i> {{ t.records }}
+                </a>
+                <a href="{% url 'ai_engine:portal' %}" class="flex items-center px-3 py-2.5 rounded-xl hover:bg-amber-50 text-amber-600 font-bold transition">
+                    <i class="fa-solid fa-wand-magic-sparkles mr-3 text-amber-500 w-5 text-center"></i> {{ t.ai_checker }}
+                </a>
+                <a href="{% url 'medicines:catalog' %}" class="flex items-center px-3 py-2.5 rounded-xl hover:bg-teal-50 hover:text-teal-800 transition">
+                    <i class="fa-solid fa-pills mr-3 text-slate-400 w-5 text-center"></i> {{ t.generic_medicines }}
+                </a>
+                <a href="{% url 'locator:index' %}" class="flex items-center px-3 py-2.5 rounded-xl hover:bg-teal-50 hover:text-teal-800 transition">
+                    <i class="fa-solid fa-hospital mr-3 text-slate-400 w-5 text-center"></i> {{ t.locator }}
+                </a>
+                <a href="{% url 'analytics:dashboard' %}" class="flex items-center px-3 py-2.5 rounded-xl hover:bg-teal-50 hover:text-teal-800 transition">
+                    <i class="fa-solid fa-chart-line mr-3 text-slate-400 w-5 text-center"></i> {{ t.analytics }}
+                </a>
+                {% if not user.is_authenticated %}
+                    <div class="pt-2 mt-2 border-t border-slate-100 grid grid-cols-2 gap-2 sm:hidden">
+                        <a href="{% url 'accounts:login' %}" class="text-center py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold hover:bg-slate-50">
+                            {{ t.login }}
+                        </a>
+                        <a href="{% url 'accounts:register_patient' %}" class="text-center py-2.5 rounded-xl bg-teal-700 text-white font-bold hover:bg-teal-800">
+                            {{ t.register }}
+                        </a>
+                    </div>
+                {% endif %}
             </div>
         </div>
     </header>
@@ -265,9 +323,9 @@
                 </div>
             </div>
 
-            <div class="border-t border-slate-800 mt-8 pt-6 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500">
+            <div class="border-t border-slate-800 mt-8 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500 text-center md:text-left">
                 <p>© 2026 Swasthya Setu Digital Healthcare Platform. Built for Universal Health Coverage in India.</p>
-                <div class="flex space-x-6 mt-4 md:mt-0">
+                <div class="flex flex-wrap justify-center md:justify-end gap-x-6 gap-y-2">
                     <span class="hover:text-slate-400">Privacy & Health Data Protection</span>
                     <span class="hover:text-slate-400">Ayushman Bharat Compliance</span>
                     <span class="hover:text-slate-400">Terms of Service</span>
@@ -276,6 +334,20 @@
         </div>
     </footer>
 
+    <script>
+        function toggleMobileNav() {
+            const menu = document.getElementById('mobileNavMenu');
+            const btn = document.getElementById('mobileNavBtn');
+            const icon = document.getElementById('mobileNavIcon');
+            if (!menu) return;
+            const isHidden = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden');
+            if (btn) btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+            if (icon) {
+                icon.className = isHidden ? 'fa-solid fa-xmark text-lg' : 'fa-solid fa-bars text-lg';
+            }
+        }
+    </script>
     {% block extra_scripts %}{% endblock %}
 </body>
 </html>

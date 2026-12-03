@@ -110,7 +110,7 @@
             </h3>
             <div class="space-y-3">
                 {% for rec in recent_assessments %}
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center text-xs">
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs">
                         <div>
                             <span class="font-bold text-slate-900">{{ rec.get_assessment_type_display }}</span>
                             <span class="text-slate-400 font-mono ml-2">{{ rec.created_at|date:"d M Y" }}</span>

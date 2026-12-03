@@ -105,7 +105,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {% for r in active_rooms %}
-                    <div class="bg-gradient-to-br from-red-50 to-teal-50 p-5 rounded-2xl border-2 border-red-300 shadow-md flex justify-between items-center">
+                    <div class="bg-gradient-to-br from-red-50 to-teal-50 p-5 rounded-2xl border-2 border-red-300 shadow-md flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                         <div>
                             <span class="text-[10px] font-black bg-red-600 text-white px-2 py-0.5 rounded-full uppercase">
                                 Call Room Active
@@ -135,7 +135,7 @@
     <!-- For Doctors: Queued Teleconsultations Today -->
     {% if user.is_authenticated and user.is_doctor %}
         <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm mb-10">
-            <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-100">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4 pb-3 border-b border-slate-100">
                 <div>
                     <h2 class="text-lg font-extrabold text-slate-900">Your Teleconsultation Queue Today</h2>
                     <p class="text-xs text-slate-500">Patients booked for remote video consultation with Dr. {{ user.get_full_name }}</p>

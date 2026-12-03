@@ -40,7 +40,7 @@
 
     <!-- Interactive Selection Form -->
     <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xl">
-        <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-200">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-6 pb-4 border-b border-slate-200">
             <div>
                 <h3 class="text-lg font-bold text-slate-900">Select Daily / Monthly Chronic Prescriptions</h3>
                 <p class="text-xs text-slate-500">Check off the medicines taken in your household to compute collective savings.</p>
@@ -66,7 +66,7 @@
                                 </span>
                             </div>
                             <p class="text-teal-700 italic font-medium">{{ med.generic_name }} ({{ med.strength }})</p>
-                            <div class="flex items-center space-x-3 mt-1.5 text-slate-500 font-mono">
+                            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5 text-slate-500 font-mono">
                                 <span>Branded: <strike>₹{{ med.branded_market_price }}</strike></span>
                                 <span>•</span>
                                 <span class="font-bold text-emerald-700">Jan Aushadhi: ₹{{ med.jan_aushadhi_price }}</span>

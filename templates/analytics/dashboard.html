@@ -21,7 +21,7 @@
     </div>
 
     <!-- Top Key Metric Cards -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8">
         <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
             <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Registered Patients</span>
             <div class="flex items-baseline space-x-2 my-2">
@@ -62,12 +62,12 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
         <!-- Chart 1: AI Health Risk Stratification -->
         <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
-            <div class="flex justify-between items-center mb-6">
+            <div class="flex flex-wrap justify-between items-start sm:items-center gap-2 mb-6">
                 <div>
                     <h3 class="text-base font-bold text-slate-900">AI Health Screening Risk Stratification</h3>
                     <p class="text-xs text-slate-500">Screening outcomes for Diabetes, Heart Disease, and Anemia</p>
                 </div>
-                <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded">Triage Distribution</span>
+                <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded shrink-0">Triage Distribution</span>
             </div>
             <div class="h-64 flex justify-center">
                 <canvas id="riskChart"></canvas>
@@ -76,12 +76,12 @@
 
         <!-- Chart 2: Disease Screening Volume -->
         <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
-            <div class="flex justify-between items-center mb-6">
+            <div class="flex flex-wrap justify-between items-start sm:items-center gap-2 mb-6">
                 <div>
                     <h3 class="text-base font-bold text-slate-900">Preventive Screenings by Disease Category</h3>
                     <p class="text-xs text-slate-500">Adoption across chronic lifestyle & deficiency conditions</p>
                 </div>
-                <span class="text-xs font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded">Early Detection</span>
+                <span class="text-xs font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded shrink-0">Early Detection</span>
             </div>
             <div class="h-64 flex justify-center">
                 <canvas id="screeningsChart"></canvas>
@@ -90,12 +90,12 @@
 
         <!-- Chart 3: Consultation Modes (OPD vs Telemedicine) -->
         <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
-            <div class="flex justify-between items-center mb-6">
+            <div class="flex flex-wrap justify-between items-start sm:items-center gap-2 mb-6">
                 <div>
                     <h3 class="text-base font-bold text-slate-900">Consultation Channel Split</h3>
                     <p class="text-xs text-slate-500">In-Person OPD vs Remote Village Tele-Consultation</p>
                 </div>
-                <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">Access Channels</span>
+                <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded shrink-0">Access Channels</span>
             </div>
             <div class="h-64 flex justify-center">
                 <canvas id="consultationChart"></canvas>
@@ -104,12 +104,12 @@
 
         <!-- Chart 4: Department / Specialist Load -->
         <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
-            <div class="flex justify-between items-center mb-6">
+            <div class="flex flex-wrap justify-between items-start sm:items-center gap-2 mb-6">
                 <div>
                     <h3 class="text-base font-bold text-slate-900">Medical Specialty Network Load</h3>
                     <p class="text-xs text-slate-500">Active medical officers and specialists deployed</p>
                 </div>
-                <span class="text-xs font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded">Provider Network</span>
+                <span class="text-xs font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded shrink-0">Provider Network</span>
             </div>
             <div class="h-64 flex justify-center">
                 <canvas id="deptChart"></canvas>

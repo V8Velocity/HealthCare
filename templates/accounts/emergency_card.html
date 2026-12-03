@@ -30,11 +30,11 @@
 
         <div class="p-6 space-y-6">
             <!-- Patient Name & Blood Group Block -->
-            <div class="flex items-center justify-between pb-6 border-b border-slate-200">
-                <div>
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+                <div class="min-w-0">
                     <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Patient Name</span>
-                    <h2 class="text-2xl font-black text-slate-900">{{ user_obj.get_full_name|default:user_obj.username }}</h2>
-                    <p class="text-xs text-slate-500 mt-0.5">
+                    <h2 class="text-2xl font-black text-slate-900 break-words">{{ user_obj.get_full_name|default:user_obj.username }}</h2>
+                    <p class="text-xs text-slate-500 mt-0.5 break-words">
                         Gender: <strong class="text-slate-700">{{ patient.get_gender_display }}</strong> | 
                         Age: <strong class="text-slate-700">{{ patient.date_of_birth|timesince }}</strong> | 
                         ABHA: <strong class="text-slate-700 font-mono">{{ patient.abha_id|default:"Unlinked" }}</strong>
@@ -42,7 +42,7 @@
                 </div>
 
                 <!-- Blood Group Hero Badge -->
-                <div class="bg-red-50 border-2 border-red-500 rounded-2xl p-4 text-center shrink-0 min-w-[90px] shadow-sm">
+                <div class="bg-red-50 border-2 border-red-500 rounded-2xl p-4 text-center shrink-0 min-w-[90px] shadow-sm self-start sm:self-center">
                     <span class="text-[10px] font-bold text-red-600 uppercase block">Blood Group</span>
                     <span class="text-3xl font-black text-red-700 block leading-tight">{{ patient.blood_group }}</span>
                 </div>
@@ -90,9 +90,9 @@
                 <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Emergency Contacts (Immediate Call)</span>
                 
                 {% if patient.emergency_contact_phone %}
-                    <a href="tel:{{ patient.emergency_contact_phone }}" class="w-full flex items-center justify-between p-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl shadow-md transition font-bold text-sm">
+                    <a href="tel:{{ patient.emergency_contact_phone }}" class="w-full flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl shadow-md transition font-bold text-sm">
                         <div class="flex items-center space-x-3">
-                            <span class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-lg">
+                            <span class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-lg shrink-0">
                                 <i class="fa-solid fa-phone"></i>
                             </span>
                             <div class="text-left">
@@ -100,16 +100,16 @@
                                 <span class="text-base font-black">{{ patient.emergency_contact_name }}</span>
                             </div>
                         </div>
-                        <span class="font-mono bg-white/20 px-3 py-1.5 rounded-lg text-xs tracking-wider">
+                        <span class="font-mono bg-white/20 px-3 py-1.5 rounded-lg text-xs tracking-wider self-stretch sm:self-center text-center">
                             Call {{ patient.emergency_contact_phone }} →
                         </span>
                     </a>
                 {% endif %}
 
                 <!-- 108 Emergency Ambulance Button -->
-                <a href="tel:108" class="w-full flex items-center justify-between p-4 bg-red-600 hover:bg-red-700 text-white rounded-2xl shadow-md transition font-bold text-sm">
+                <a href="tel:108" class="w-full flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 bg-red-600 hover:bg-red-700 text-white rounded-2xl shadow-md transition font-bold text-sm">
                     <div class="flex items-center space-x-3">
-                        <span class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-lg">
+                        <span class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-lg shrink-0">
                             <i class="fa-solid fa-truck-medical"></i>
                         </span>
                         <div class="text-left">
@@ -117,7 +117,7 @@
                             <span class="text-base font-black">Call 108 (Free Emergency Helpline)</span>
                         </div>
                     </div>
-                    <span class="font-mono bg-white/20 px-3 py-1.5 rounded-lg text-xs tracking-wider">
+                    <span class="font-mono bg-white/20 px-3 py-1.5 rounded-lg text-xs tracking-wider self-stretch sm:self-center text-center">
                         Toll-Free →
                     </span>
                 </a>

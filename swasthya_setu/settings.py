@@ -177,9 +177,7 @@ USE_TZ = True
 
 # Static files (CSS, JavaScript, Images)
 STATIC_URL = '/static/'
-STATICFILES_DIRS = [
-    BASE_DIR / 'static',
-]
+STATICFILES_DIRS = [BASE_DIR / 'static'] if (BASE_DIR / 'static').exists() else []
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # WhiteNoise: compressed static file serving for production
@@ -232,12 +230,12 @@ GOOGLE_MAPS_API_KEY = os.environ.get('GOOGLE_MAPS_API_KEY', '')
 
 # ── Production Security (auto-enabled when DEBUG=False) ───────────────────────
 if not DEBUG:
-    # CSRF: allow Vercel preview URLs and your custom domain
+    # CSRF: allow Vercel/Railway/Render preview URLs and your custom domain
     CSRF_TRUSTED_ORIGINS = [
         origin.strip()
         for origin in os.environ.get(
             'CSRF_TRUSTED_ORIGINS',
-            'https://*.vercel.app,https://*.railway.app'
+            'https://*.vercel.app,https://*.railway.app,https://*.onrender.com'
         ).split(',')
         if origin.strip()
     ]

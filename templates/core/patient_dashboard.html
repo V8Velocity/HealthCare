@@ -11,9 +11,9 @@
             <div class="w-16 h-16 rounded-2xl bg-teal-100 text-teal-800 flex items-center justify-center text-2xl font-black shrink-0">
                 {{ user.first_name|first|default:user.username|first|upper }}
             </div>
-            <div>
-                <div class="flex items-center space-x-2">
-                    <h1 class="text-2xl font-black text-slate-900">{{ user.get_full_name|default:user.username }}</h1>
+            <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                    <h1 class="text-xl sm:text-2xl font-black text-slate-900">{{ user.get_full_name|default:user.username }}</h1>
                     {% if profile.has_ayushman_bharat_card %}
                         <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2 py-0.5 rounded-full flex items-center">
                             <i class="fa-solid fa-shield-halved mr-1"></i> PM-JAY Ayushman Card
@@ -25,7 +25,7 @@
                         </span>
                     {% endif %}
                 </div>
-                <p class="text-xs text-slate-500 mt-1">
+                <p class="text-xs text-slate-500 mt-1 break-words">
                     ABHA ID: <strong class="text-slate-800 font-mono">{{ profile.abha_id|default:"Not Yet Linked" }}</strong> | 
                     Blood Group: <strong class="text-red-600">{{ profile.blood_group }}</strong> | 
                     Village/City: <strong class="text-slate-700">{{ profile.village_or_city }}, {{ profile.district }}</strong>
@@ -34,7 +34,7 @@
         </div>
 
         <!-- Quick Emergency Card Trigger -->
-        <div class="flex items-center space-x-3 w-full md:w-auto">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 w-full md:w-auto">
             <a href="{% url 'accounts:emergency_card' profile.uuid %}" target="_blank" class="flex-1 md:flex-initial inline-flex items-center justify-center bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow-sm transition">
                 <i class="fa-solid fa-qrcode mr-2"></i> View Emergency Card
             </a>
@@ -67,7 +67,7 @@
                         </p>
                     </div>
 
-                    <div class="bg-white/10 p-4 rounded-xl border border-white/20 backdrop-blur-sm text-center min-w-[220px]">
+                    <div class="bg-white/10 p-4 rounded-xl border border-white/20 backdrop-blur-sm text-center w-full lg:w-auto lg:min-w-[220px]">
                         <p class="text-xs text-teal-200 uppercase tracking-widest font-semibold">Queue Position</p>
                         <p class="text-3xl font-black text-amber-300">#{{ appt.queue_position }} in line</p>
                         <p class="text-xs text-teal-100 mt-1">Est. Wait: ~{{ appt.estimated_wait_time_minutes }} mins</p>
@@ -108,7 +108,7 @@
     </div>
 
     <!-- 4 Quick Action Tiles -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         <a href="{% url 'appointments:book_appointment' %}" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-teal-500 hover:shadow-md transition group">
             <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-lg mb-3 group-hover:bg-teal-700 group-hover:text-white transition">
                 <i class="fa-solid fa-calendar-plus"></i>
@@ -179,17 +179,17 @@
                                     <p class="text-xs font-semibold text-slate-700 mb-2">Prescribed Medicines & Generic Jan Aushadhi Salts:</p>
                                     <div class="space-y-1.5">
                                         {% for item in rx.items.all %}
-                                            <div class="flex justify-between items-center text-xs p-2 rounded bg-white border border-slate-200">
-                                                <div>
+                                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1.5 text-xs p-2.5 rounded bg-white border border-slate-200">
+                                                <div class="flex flex-wrap items-center gap-1.5">
                                                     <span class="font-bold text-slate-900">{{ item.medicine_name }}</span>
                                                     <span class="text-slate-500">({{ item.dosage }})</span>
                                                     {% if item.generic_salt %}
-                                                        <span class="ml-2 text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded font-semibold">
+                                                        <span class="text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded font-semibold">
                                                             Generic: {{ item.generic_salt }}
                                                         </span>
                                                     {% endif %}
                                                 </div>
-                                                <span class="text-slate-600 font-mono">{{ item.frequency }} ({{ item.get_timing_display }})</span>
+                                                <span class="text-slate-600 font-mono shrink-0">{{ item.frequency }} ({{ item.get_timing_display }})</span>
                                             </div>
                                         {% endfor %}
                                     </div>

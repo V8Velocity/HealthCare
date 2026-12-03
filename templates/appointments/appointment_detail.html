@@ -49,7 +49,7 @@
 
             <!-- Current Queue Progress Bar -->
             <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                <div class="flex justify-between items-center text-xs">
+                <div class="flex flex-wrap justify-between items-center gap-2 text-xs">
                     <span class="font-bold text-slate-700 uppercase tracking-wider flex items-center">
                         <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping mr-2"></span>
                         OPD Room Status
@@ -58,7 +58,7 @@
                 </div>
 
                 {% if current_consulting %}
-                    <div class="p-3 bg-amber-50 rounded-xl border border-amber-200 flex items-center justify-between text-xs">
+                    <div class="p-3 bg-amber-50 rounded-xl border border-amber-200 flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span class="text-amber-900 font-bold">Currently in Doctor's Chamber:</span>
                         <span class="font-mono font-black text-amber-950 bg-amber-200 px-2.5 py-0.5 rounded">
                             Token #{{ current_consulting.token_number }}
@@ -73,25 +73,25 @@
 
             <!-- Appointment Summary Details -->
             <div class="space-y-3 text-xs border-t border-slate-200 pt-6">
-                <div class="flex justify-between py-1 border-b border-slate-100">
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1 py-1.5 border-b border-slate-100">
                     <span class="text-slate-500">Consulting Specialist:</span>
-                    <span class="font-bold text-slate-900">Dr. {{ appointment.doctor.user.get_full_name }} ({{ appointment.doctor.get_specialization_display }})</span>
+                    <span class="font-bold text-slate-900 sm:text-right">Dr. {{ appointment.doctor.user.get_full_name }} ({{ appointment.doctor.get_specialization_display }})</span>
                 </div>
-                <div class="flex justify-between py-1 border-b border-slate-100">
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1 py-1.5 border-b border-slate-100">
                     <span class="text-slate-500">Patient:</span>
-                    <span class="font-bold text-slate-900">{{ appointment.patient.user.get_full_name }} (Blood Group: {{ appointment.patient.blood_group }})</span>
+                    <span class="font-bold text-slate-900 sm:text-right">{{ appointment.patient.user.get_full_name }} (Blood Group: {{ appointment.patient.blood_group }})</span>
                 </div>
-                <div class="flex justify-between py-1 border-b border-slate-100">
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1 py-1.5 border-b border-slate-100">
                     <span class="text-slate-500">Consultation Type:</span>
-                    <span class="font-bold text-slate-900">{{ appointment.get_consultation_type_display }}</span>
+                    <span class="font-bold text-slate-900 sm:text-right">{{ appointment.get_consultation_type_display }}</span>
                 </div>
-                <div class="flex justify-between py-1 border-b border-slate-100">
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1 py-1.5 border-b border-slate-100">
                     <span class="text-slate-500">Reported Symptoms:</span>
-                    <span class="font-medium text-slate-800">{{ appointment.symptoms }}</span>
+                    <span class="font-medium text-slate-800 sm:text-right">{{ appointment.symptoms }}</span>
                 </div>
-                <div class="flex justify-between py-1 border-b border-slate-100">
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1 py-1.5 border-b border-slate-100">
                     <span class="text-slate-500">Fee Status:</span>
-                    <span class="font-black text-emerald-700">
+                    <span class="font-black text-emerald-700 sm:text-right">
                         {% if appointment.is_free_care %}
                             ₹0.00 (Free Care under National Health Mission / Ayushman Bharat)
                         {% else %}

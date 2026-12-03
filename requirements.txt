@@ -19,8 +19,8 @@ qrcode>=7.4
 
 # ── AI / ML Engine ───────────────────────────────────────────────────────────
 scikit-learn>=1.3.0
-numpy>=1.24.0
 joblib>=1.3.0
+numpy>=1.24.0
 pandas>=2.0.0
 
 # ── Cloud media storage (Cloudflare R2 / AWS S3) ─────────────────────────────

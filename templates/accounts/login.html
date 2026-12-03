@@ -5,7 +5,7 @@
 
 {% block content %}
 <div class="max-w-xl mx-auto px-4 py-12">
-    <div class="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-2xl relative overflow-hidden">
+    <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-2xl relative overflow-hidden">
         
         <!-- Header & Branding -->
         <div class="text-center mb-8">
@@ -19,7 +19,7 @@
         </div>
 
         <!-- Role Portal Switcher Tabs -->
-        <div class="mb-8 p-1.5 bg-slate-100 rounded-2xl flex items-center gap-1 text-xs font-bold border border-slate-200">
+        <div class="mb-8 p-1.5 bg-slate-100 rounded-2xl flex flex-wrap sm:flex-nowrap items-center gap-1 text-xs font-bold border border-slate-200">
             <button type="button" onclick="switchPortal('patient')" id="tab-patient"
                     class="portal-tab flex-1 py-2.5 px-3 rounded-xl transition text-center flex items-center justify-center gap-1.5 {% if portal == 'patient' or not portal %}bg-white text-teal-900 shadow-sm border border-slate-200/80{% else %}text-slate-500 hover:text-slate-800{% endif %}">
                 <i class="fa-solid fa-user text-teal-600"></i>
@@ -96,7 +96,7 @@
             </div>
 
             <!-- Remember Me & Security Status -->
-            <div class="flex items-center justify-between text-xs pt-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs pt-1">
                 <label class="flex items-center space-x-2 text-slate-600 cursor-pointer select-none">
                     <input type="checkbox" name="remember_me" value="1" class="w-4 h-4 text-teal-600 rounded border-slate-300 focus:ring-teal-500">
                     <span>Keep me signed in on this device</span>
@@ -128,7 +128,7 @@
         </div>
 
         <!-- Security & ABDM Compliance Footer -->
-        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
             <span class="flex items-center">
                 <i class="fa-solid fa-shield-check text-teal-600 mr-1.5"></i> Ayushman Bharat Digital Mission Compatible
             </span>

@@ -188,21 +188,21 @@ def run_tests():
         assert d.user.role == 'DOCTOR'
     print(f"[OK] Test 13 Passed: Strictly {reg_docs.count()} registered active doctors filtered across OPD booking, queue & lobby")
 
-    # Test 14: Leaflet & OpenStreetMap Real-Life Nearby Medicine Integration (Zero API Key)
+    # Test 14: Locator Map (Google Maps + CartoDB Leaflet Fallback) & Real-Life Nearby Hospitals/Jan Aushadhi
     res_loc = client.get('/locator/')
     assert res_loc.status_code == 200
     loc_html = str(res_loc.content)
     assert "detectLiveGPSLocation" in loc_html
-    assert "L.map" in loc_html
-    assert "tile.openstreetmap.org" in loc_html
-    assert "overpass-api.de" in loc_html
-    assert "maps.googleapis.com" not in loc_html
+    assert "initGoogleMap" in loc_html
+    assert "initLeafletMap" in loc_html
+    assert "basemaps.cartocdn.com" in loc_html
+    assert "Jan Aushadhi" in loc_html
     assert 'id="gmapsApiKeyInput"' not in loc_html
 
     res_med_catalog = client.get('/medicines/')
     assert res_med_catalog.status_code == 200
-    assert "Open Leaflet Map Locator" in str(res_med_catalog.content)
-    print("[OK] Test 14 Passed: Leaflet.js + OpenStreetMap + Overpass live search active with zero API key dependency")
+    assert "Open Live Locator Map" in str(res_med_catalog.content)
+    print("[OK] Test 14 Passed: Dual-engine Map Locator (Google Maps + CartoDB Leaflet fallback) & Jan Aushadhi search verified")
 
     # Test 15: Voice Note Audio Recording & Voice Command Chat System
     from django.core.files.uploadedfile import SimpleUploadedFile

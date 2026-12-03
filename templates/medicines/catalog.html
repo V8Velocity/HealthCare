@@ -12,31 +12,36 @@
             </span>
             <h1 class="text-3xl font-black text-slate-900 mt-2">Generic Medicine Price Comparator</h1>
             <p class="text-xs sm:text-sm text-slate-500 mt-1">
-                Search your prescribed branded medicine to find the identical WHO-GMP certified generic salt at 70% to 90% discount.
+                Search your prescribed branded medicine to find the identical WHO-GMP certified generic salt at 70% to
+                90% discount.
             </p>
         </div>
 
-        <a href="{% url 'medicines:calculator' %}" class="inline-flex items-center bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold px-5 py-3 rounded-xl shadow-lg transition">
+        <a href="{% url 'medicines:calculator' %}"
+            class="inline-flex items-center bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold px-5 py-3 rounded-xl shadow-lg transition">
             <i class="fa-solid fa-calculator mr-2 text-sm"></i> Prescription Savings Calculator
         </a>
     </div>
 
     <!-- Leaflet & OpenStreetMap Real-Life Medicine Locator Banner -->
-    <div class="bg-gradient-to-r from-teal-900 to-slate-900 rounded-2xl p-4 sm:p-5 text-white mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-teal-800 shadow-md">
+    <div
+        class="bg-gradient-to-r from-teal-900 to-slate-900 rounded-2xl p-4 sm:p-5 text-white mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-teal-800 shadow-md">
         <div class="flex items-center space-x-3.5">
-            <div class="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xl shrink-0 border border-emerald-400/30">
+            <div
+                class="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xl shrink-0 border border-emerald-400/30">
                 <i class="fa-solid fa-map-location-dot"></i>
             </div>
             <div>
                 <h3 class="text-sm font-extrabold text-white flex flex-wrap items-center gap-2">
-                    <span>Leaflet & OpenStreetMap Medicine Finder</span>
+                    <span>Live Hospital, Pharmacy & Jan Aushadhi Finder</span>
                     <span class="text-[10px] bg-emerald-500 text-slate-950 font-black px-2 py-0.5 rounded-full uppercase">Live GPS</span>
                 </h3>
-                <p class="text-xs text-slate-300 mt-0.5">Locate pharmacies, Jan Aushadhi Kendras, and chemists stocking generic salts around your exact GPS position — zero API key required.</p>
+                <p class="text-xs text-slate-300 mt-0.5">Locate pharmacies, Jan Aushadhi Kendras, and hospitals stocking generic salts around your exact GPS position.</p>
             </div>
         </div>
-        <a href="{% url 'locator:index' %}?type=JAN_AUSHADHI" class="inline-flex items-center bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl shadow transition shrink-0">
-            <i class="fa-solid fa-crosshairs mr-1.5 text-sm"></i> Open Leaflet Map Locator
+        <a href="{% url 'locator:index' %}?type=JAN_AUSHADHI"
+            class="inline-flex items-center bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl shadow transition shrink-0">
+            <i class="fa-solid fa-crosshairs mr-1.5 text-sm"></i> Open Live Locator Map
         </a>
     </div>
 
@@ -45,29 +50,33 @@
         <form method="get" class="flex flex-col sm:flex-row gap-3">
             <div class="relative flex-grow">
                 <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-slate-400 text-sm"></i>
-                <input type="text" name="q" value="{{ query }}" placeholder="Search branded drug (e.g. Augmentin, Dolo, Lipitor, Glycomet, Pan 40)..." 
-                       class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-teal-600">
+                <input type="text" name="q" value="{{ query }}"
+                    placeholder="Search branded drug (e.g. Augmentin, Dolo, Lipitor, Glycomet, Pan 40)..."
+                    class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-teal-600">
             </div>
-            <button type="submit" class="bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs px-6 py-3 rounded-xl transition">
+            <button type="submit"
+                class="bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs px-6 py-3 rounded-xl transition">
                 Search Generics
             </button>
             {% if query or category %}
-                <a href="{% url 'medicines:catalog' %}" class="px-4 py-3 rounded-xl border border-slate-200 text-xs text-slate-500 hover:bg-slate-50 flex items-center justify-center">
-                    Clear
-                </a>
+            <a href="{% url 'medicines:catalog' %}"
+                class="px-4 py-3 rounded-xl border border-slate-200 text-xs text-slate-500 hover:bg-slate-50 flex items-center justify-center">
+                Clear
+            </a>
             {% endif %}
         </form>
 
         <!-- Category Pills -->
         <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
-            <a href="{% url 'medicines:catalog' %}" class="px-3 py-1 rounded-full text-xs font-semibold transition {% if not category %}bg-teal-700 text-white{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">
+            <a href="{% url 'medicines:catalog' %}"
+                class="px-3 py-1 rounded-full text-xs font-semibold transition {% if not category %}bg-teal-700 text-white{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">
                 All Drugs
             </a>
             {% for code, label in categories %}
-                <a href="{% url 'medicines:catalog' %}?category={{ code }}{% if query %}&q={{ query }}{% endif %}" 
-                   class="px-3 py-1 rounded-full text-xs font-semibold transition {% if category == code %}bg-teal-700 text-white{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">
-                    {{ label }}
-                </a>
+            <a href="{% url 'medicines:catalog' %}?category={{ code }}{% if query %}&q={{ query }}{% endif %}"
+                class="px-3 py-1 rounded-full text-xs font-semibold transition {% if category == code %}bg-teal-700 text-white{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">
+                {{ label }}
+            </a>
             {% endfor %}
         </div>
     </div>
@@ -75,44 +84,47 @@
     <!-- Medicines Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {% for med in medicines %}
-            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-xl transition flex flex-col justify-between">
-                <div>
-                    <!-- Top Ribbon -->
-                    <div class="flex justify-between items-start mb-3">
-                        <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 uppercase">
-                            {{ med.get_category_display }}
-                        </span>
-                        <span class="text-xs font-black px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 shadow-sm">
-                            SAVE {{ med.savings_percentage }}%
-                        </span>
-                    </div>
-
-                    <h3 class="text-lg font-bold text-slate-900">{{ med.brand_name }}</h3>
-                    <p class="text-xs text-teal-700 font-semibold italic mt-0.5">{{ med.generic_name }}</p>
-                    <p class="text-[11px] text-slate-400 font-mono mt-0.5">Strength: {{ med.strength }} • {{ med.dosage_form }}</p>
-
-                    <!-- Price Comparison Box -->
-                    <div class="grid grid-cols-2 gap-2 my-4 p-3 bg-gradient-to-r from-slate-50 to-emerald-50/50 rounded-xl border border-slate-200 text-xs">
-                        <div>
-                            <span class="text-slate-400 block text-[10px] uppercase">Branded MRP</span>
-                            <span class="text-slate-500 font-semibold line-through text-sm">₹{{ med.branded_market_price }}</span>
-                        </div>
-                        <div>
-                            <span class="text-emerald-700 block text-[10px] font-black uppercase">Jan Aushadhi Price</span>
-                            <span class="text-emerald-700 font-black text-base">₹{{ med.jan_aushadhi_price }}</span>
-                        </div>
-                    </div>
-
-                    <p class="text-xs text-slate-600 mb-2">
-                        <strong class="text-slate-800">Indications:</strong> {{ med.indications }}
-                    </p>
-
-                    {% if med.usage_instructions %}
-                        <p class="text-[11px] text-slate-500 italic bg-slate-50 p-2 rounded-lg border border-slate-100">
-                            {{ med.usage_instructions }}
-                        </p>
-                    {% endif %}
+        <div
+            class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-xl transition flex flex-col justify-between">
+            <div>
+                <!-- Top Ribbon -->
+                <div class="flex justify-between items-start mb-3">
+                    <span
+                        class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 uppercase">
+                        {{ med.get_category_display }}
+                    </span>
+                    <span class="text-xs font-black px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 shadow-sm">
+                        SAVE {{ med.savings_percentage }}%
+                    </span>
                 </div>
+
+                <h3 class="text-lg font-bold text-slate-900">{{ med.brand_name }}</h3>
+                <p class="text-xs text-teal-700 font-semibold italic mt-0.5">{{ med.generic_name }}</p>
+                <p class="text-[11px] text-slate-400 font-mono mt-0.5">Strength: {{ med.strength }} • {{ med.dosage_form }}</p>
+
+                <!-- Price Comparison Box -->
+                <div
+                    class="grid grid-cols-2 gap-2 my-4 p-3 bg-gradient-to-r from-slate-50 to-emerald-50/50 rounded-xl border border-slate-200 text-xs">
+                    <div>
+                        <span class="text-slate-400 block text-[10px] uppercase">Branded MRP</span>
+                        <span class="text-slate-500 font-semibold line-through text-sm">₹{{ med.branded_market_price }}</span>
+                    </div>
+                    <div>
+                        <span class="text-emerald-700 block text-[10px] font-black uppercase">Jan Aushadhi Price</span>
+                        <span class="text-emerald-700 font-black text-base">₹{{ med.jan_aushadhi_price }}</span>
+                    </div>
+                </div>
+
+                <p class="text-xs text-slate-600 mb-2">
+                    <strong class="text-slate-800">Indications:</strong> {{ med.indications }}
+                </p>
+
+                {% if med.usage_instructions %}
+                <p class="text-[11px] text-slate-500 italic bg-slate-50 p-2 rounded-lg border border-slate-100">
+                    {{ med.usage_instructions }}
+                </p>
+                {% endif %}
+            </div>
 
                 <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs">
                     <span class="text-[10px] text-slate-400 font-mono">Code: {{ med.jan_aushadhi_code|default:"PMBI-NLEM" }}</span>
@@ -128,12 +140,14 @@
                     </div>
                 </div>
             </div>
+        </div>
         {% empty %}
-            <div class="col-span-3 bg-white rounded-2xl p-12 text-center text-slate-400 border border-slate-200">
-                <i class="fa-solid fa-pills text-4xl mb-3 text-slate-300"></i>
-                <h3 class="text-base font-bold text-slate-700">No matching generic drugs found</h3>
-                <p class="text-xs text-slate-500 mt-1">Try searching for common salts like "Paracetamol", "Metformin", or "Amoxicillin".</p>
-            </div>
+        <div class="col-span-3 bg-white rounded-2xl p-12 text-center text-slate-400 border border-slate-200">
+            <i class="fa-solid fa-pills text-4xl mb-3 text-slate-300"></i>
+            <h3 class="text-base font-bold text-slate-700">No matching generic drugs found</h3>
+            <p class="text-xs text-slate-500 mt-1">Try searching for common salts like "Paracetamol", "Metformin", or
+                "Amoxicillin".</p>
+        </div>
         {% endfor %}
     </div>
 </div>

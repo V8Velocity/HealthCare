@@ -1,8 +1,13 @@
 import json
 from django.shortcuts import render
 from .models import HealthcareCenter
+from .seed import seed_default_centers
+
 
 def locator_view(request):
+    if not HealthcareCenter.objects.exists():
+        seed_default_centers()
+
     center_type = request.GET.get('type', '').strip()
     district = request.GET.get('district', '').strip()
     search = request.GET.get('q', '').strip()

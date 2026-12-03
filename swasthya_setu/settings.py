@@ -233,7 +233,8 @@ DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'support@swasthyasetu.
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# Maps use Leaflet.js + OpenStreetMap (zero API key required)
+# Google Maps API Configuration (falls back automatically to CartoDB/Leaflet if empty or invalid)
+GOOGLE_MAPS_API_KEY = os.environ.get('GOOGLE_MAPS_API_KEY', '')
 
 # ── Production Security (auto-enabled when DEBUG=False) ───────────────────────
 if not DEBUG:
